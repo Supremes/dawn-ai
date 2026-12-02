@@ -4,10 +4,16 @@ import io.micrometer.context.ThreadLocalAccessor;
 
 /**
  * 把 Micrometer 的上下文传播和 {@link AiInteractionContext} 接起来，让不可变的请求快照
- * 能跟着响应式管线跨 worker 线程流转
- * （比如 Spring AI tool callback 用到的 Reactor {@code boundedElastic} 调度器）。
+ * 能跨 worker 线程流转。
  *
- * <p>在 {@link AgentConfig#enableReactorContextPropagation()} 里注册。
+ * <p>在 {@link AgentConfig#enableReactorContextPropagation()} 里注册到全局 {@code ContextRegistry}，
+ * 不专属于 Reactor。读这个 registry 的地方都会用到它：
+ * <ul>
+ *   <li>Reactor 自动传播：流式 chunk 所在的 JDK HttpClient worker 线程，以及 Spring AI
+ *       执行 tool callback 的 {@code boundedElastic} 线程。</li>
+ *   <li>{@link SessionAwareExecutor}：{@code ragRetrievalExecutor} 的 worker 线程。</li>
+ * </ul>
+ * {@code subAgentExecutor} 不读 registry，改用 {@link AiInteractionContext#wrap} 手动传。
  */
 public class AiInteractionContextAccessor implements ThreadLocalAccessor<AiInteractionContext.State> {
 
