@@ -93,34 +93,51 @@ public class AgentConfig {
     }
 
     /**
-     * 为响应式（Reactor）管道启用 Micrometer 上下文传播。
+     * 把项目自定义的 ThreadLocal accessor 注册到 Micrometer 全局 {@link ContextRegistry}，
+     * 并打开 Reactor 的自动上下文传播。方法名沿用历史命名，实际作用不止 Reactor。
      *
-     * <p>若不启用，{@link com.dawn.ai.agent.trace.StepCollector} 的 ThreadLocal 状态
-     * 对 Reactor Netty 工作线程不可见——而 Spring AI 的 tool callback 在流式响应期间
-     * 正是运行在这些线程上，从而导致 NPE 和 tool 调用静默失败。
+     * <p><b>accessor 注册到的是全局 registry，不是 Reactor。</b>谁读这个 registry，
+     * 谁就能在别的线程上恢复这些 ThreadLocal。目前有两个读者：
+     * <ul>
+     *   <li><b>Reactor</b>：{@link Hooks#enableAutomaticContextPropagation()} 加上
+     *       {@code AgentOrchestrator} 里的 {@code .contextCapture()}。流式 chunk 在 JDK HttpClient
+     *       的 {@code HttpClient-N-Worker-M} 线程上到达（classpath 没有 reactor-netty，WebClient
+     *       用的是 {@code JdkClientHttpConnector}），Spring AI 再把 tool 执行切到 Reactor 全局的
+     *       {@code boundedElastic-*}。这两类线程都不归项目管，拿不到 executor，只能靠 Reactor Context 恢复。</li>
+     *   <li><b>{@link SessionAwareExecutor}</b>：它默认的 {@code ContextSnapshotFactory} 读的是同一个
+     *       registry，所以 {@code ragRetrievalExecutor} 也会带上这些 ThreadLocal。这条路不依赖 Reactor hook。</li>
+     * </ul>
      *
-     * <p>工作原理：
-     * <ol>
-     *   <li>将 {@link StepCollectorContextAccessor} 注册到 Micrometer 的
-     *       {@link ContextRegistry}，告知 Micrometer 哪些 ThreadLocal 需要被捕获。</li>
-     *   <li>{@link Hooks#enableAutomaticContextPropagation()} 指示 Reactor 在订阅时
-     *       将所有已注册的 ThreadLocal 捕获到响应式管道上下文中，并在每个操作符执行前
-     *       自动恢复——即使发生了线程切换。</li>
-     *   <li>由于 {@link com.dawn.ai.agent.trace.StepCollectorContext} 是按
-     *       <em>引用</em> 传播的，所有线程共享同一个可变状态对象，从而保证跨线程的
-     *       步骤计数与收集结果正确。</li>
-     * </ol>
+     * <p>不读 registry 的线程池不会自动传播：{@code chatStreamExecutor}（worker 里重新 set）、
+     * {@code subAgentExecutor}（手动 {@code AiInteractionContext.wrap}，StepCollector 故意隔离）、
+     * {@code @Async}（数据走 event 参数）。新线程池需要传播时，用 {@link SessionAwareExecutor}
+     * 或 {@code ContextExecutorService.wrap} 包一层。
+     *
+     * <p>registry 里还有 micrometer-observation 通过 ServiceLoader 自动注册的
+     * {@code ObservationThreadLocalAccessor}，所以当前 Observation 也会一起传播。
+     *
+     * <p>传播的是<em>对象引用</em>，不是副本：所有线程共享同一个
+     * {@link com.dawn.ai.agent.trace.StepCollectorContext}，步骤计数与收集结果跨线程一致，
+     * 代价是这个对象必须线程安全。
+     *
+     * <p>注意：ApplicationRunner 在内嵌 Web 容器启动之后才执行，启动瞬间有一个很短的窗口，
+     * 这期间进来的请求还拿不到这些 accessor。
      */
     @Bean
     public ApplicationRunner enableReactorContextPropagation() {
         return args -> {
-            // 告诉 Micrometer：存在一些 ThreadLocal 需要传播
-            ContextRegistry.getInstance()
+            // 注册到全局 ContextRegistry：Reactor 和 SessionAwareExecutor 都从这里读 accessor
+            ContextRegistry registry = ContextRegistry.getInstance()
                     .registerThreadLocalAccessor(new StepCollectorContextAccessor())
                     .registerThreadLocalAccessor(new AiInteractionContextAccessor());
-            // 告诉 Reactor：每次切换线程前自动调用所有 Accessor 的 set/restore
+            // 只影响 Reactor：切线程时按 registry 里的 accessor 恢复 ThreadLocal。
+            // SessionAwareExecutor 那条路自己拍快照，不依赖这个开关。
             Hooks.enableAutomaticContextPropagation();
-            log.info("[AgentConfig] Reactor automatic context propagation enabled (StepCollector, AiInteractionContext)");
+            log.info("[AgentConfig] Context propagation ready: accessors={} in global ContextRegistry; "
+                            + "consumers=[Reactor automatic propagation, SessionAwareExecutor(ragRetrievalExecutor)]",
+                    registry.getThreadLocalAccessors().stream()
+                            .map(accessor -> String.valueOf(accessor.key()))
+                            .toList());
         };
     }
 

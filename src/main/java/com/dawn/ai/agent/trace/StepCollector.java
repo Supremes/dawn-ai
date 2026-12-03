@@ -13,14 +13,15 @@ import java.util.function.Consumer;
  * 请求级步骤收集器，底层只有一个 {@link ThreadLocal}&lt;{@link StepCollectorContext}&gt;。
  *
  * <h3>跨线程正确性（流式模式）</h3>
- * 流式模式下，Spring AI 在 Reactor Netty worker 线程上执行工具回调，
- * 与调用 {@link #init} 的 {@code chatStreamExecutor} 线程并不是同一个。
+ * 流式模式下，chunk 在 JDK HttpClient 的 worker 线程上到达，Spring AI 再把工具回调切到
+ * Reactor 的 {@code boundedElastic} 线程执行，都不是调用 {@link #init} 的 {@code chatStreamExecutor} 线程。
  * 裸 {@code ThreadLocal} 的值跨线程不可见，之前因此出现过 {@link NullPointerException}
  * 以及工具静默失败。
  *
  * <p>修复方式是 <b>Micrometer context propagation</b>：
  * <ol>
- *   <li>把 {@link StepCollectorContextAccessor} 注册到 {@code ContextRegistry}。</li>
+ *   <li>把 {@link StepCollectorContextAccessor} 注册到全局 {@code ContextRegistry}
+ *       （Reactor 和 {@code SessionAwareExecutor} 都从这里读）。</li>
  *   <li>{@code Hooks.enableAutomaticContextPropagation()}（在 {@code AgentConfig} 中调用）
  *       让 Reactor 在订阅时把所有已注册的 ThreadLocal 捕获进响应式管道的 context。</li>
  *   <li>每个 operator 在任意线程上执行前，Reactor 都会通过 accessor 恢复 ThreadLocal，
@@ -124,10 +125,12 @@ public class StepCollector {
     public static int getAndIncreaseStepNumber() {
         StepCollectorContext ctx = CONTEXT.get();
         if (ctx == null) {
-            // 上下文尚未传播过来。开启了 Micrometer 自动传播后按理不该发生，
+            // 上下文没传播到当前线程。常见原因：线程不是经 Reactor 自动传播或
+            // SessionAwareExecutor 到达的（比如裸线程池），或 accessor 还没注册。
             // 这里打清楚日志并放行调用，而不是直接 crash。
             log.warn("[StepCollector] getAndIncreaseStepNumber() called on thread '{}' with no active context. " +
-                     "Verify that Hooks.enableAutomaticContextPropagation() is enabled.",
+                     "Verify StepCollectorContextAccessor is registered in ContextRegistry and this thread is reached " +
+                     "via Reactor automatic propagation or a SessionAwareExecutor-wrapped pool.",
                     Thread.currentThread().getName());
             return 1;
         }
