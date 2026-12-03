@@ -9,9 +9,7 @@ import java.util.function.Consumer;
  * 在 finally 中 {@link #clear}。供 {@code DispatchSubAgentTool} 在 sub-agent 派发时
  * 读取，进而为 sub-agent 构造 sub-step 进度心跳监听器。
  *
- * <p>跨线程：sub-agent 在 worker 线程读取 sink 时，本类的 ThreadLocal 在 worker
- * 上无值——但 sink 引用已通过 closure 传给 progress listener，listener 调用 sink
- * 时直接命中已捕获引用，与 ThreadLocal 是否传播无关。
+ * <p>已注册 accessor，随 Reactor 传播。
  */
 public final class StreamSinkHolder {
 

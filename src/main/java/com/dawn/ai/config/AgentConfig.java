@@ -3,6 +3,7 @@ package com.dawn.ai.config;
 import com.dawn.ai.agent.trace.StepCollector;
 import com.dawn.ai.agent.trace.StepCollectorContextAccessor;
 import com.dawn.ai.exception.MaxStepsExceededException;
+import com.dawn.ai.sse.StreamSinkHolderAccessor;
 import io.micrometer.context.ContextRegistry;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.document.Document;
@@ -97,7 +98,7 @@ public class AgentConfig {
      * 并打开 Reactor 的自动上下文传播。方法名沿用历史命名，实际作用不止 Reactor。
      *
      * <p><b>accessor 注册到的是全局 registry，不是 Reactor。</b>谁读这个 registry，
-     * 谁就能在别的线程上恢复这些 ThreadLocal。目前有两个读者：
+     * 谁就能在别的线程上恢复这些 ThreadLocal。目前有三个读者：
      * <ul>
      *   <li><b>Reactor</b>：{@link Hooks#enableAutomaticContextPropagation()} 加上
      *       {@code AgentOrchestrator} 里的 {@code .contextCapture()}。流式 chunk 在 JDK HttpClient
@@ -129,7 +130,8 @@ public class AgentConfig {
             // 注册到全局 ContextRegistry：Reactor 和 SessionAwareExecutor 都从这里读 accessor
             ContextRegistry registry = ContextRegistry.getInstance()
                     .registerThreadLocalAccessor(new StepCollectorContextAccessor())
-                    .registerThreadLocalAccessor(new AiInteractionContextAccessor());
+                    .registerThreadLocalAccessor(new AiInteractionContextAccessor())
+                    .registerThreadLocalAccessor(new StreamSinkHolderAccessor());
             // 只影响 Reactor：切线程时按 registry 里的 accessor 恢复 ThreadLocal。
             // SessionAwareExecutor 那条路自己拍快照，不依赖这个开关。
             Hooks.enableAutomaticContextPropagation();
