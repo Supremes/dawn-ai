@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1260" viewBox="0 0 1480 1260"
+     font-family="'Chalkboard SE','Comic Sans MS','Hanzipen SC','Segoe Print',cursive">
+  <!-- Dawn AI 端到端流式对话时序图（paper 主题） -->
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="43" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="soft" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="29" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <marker id="aInk" markerWidth="10" markerHeight="10" refX="7.5" refY="5" orient="auto">
+      <path d="M1,1 L8,5 L1,9" fill="none" stroke="#33302B" stroke-width="1.7" stroke-linecap="round"/>
+    </marker>
+    <marker id="aGry" markerWidth="10" markerHeight="10" refX="7.5" refY="5" orient="auto">
+      <path d="M1,1 L8,5 L1,9" fill="none" stroke="#8C867D" stroke-width="1.7" stroke-linecap="round"/>
+    </marker>
+    <marker id="aBlu" markerWidth="10" markerHeight="10" refX="7.5" refY="5" orient="auto">
+      <path d="M1,1 L8,5 L1,9" fill="none" stroke="#3C6E9E" stroke-width="1.7" stroke-linecap="round"/>
+    </marker>
+    <marker id="aGrn" markerWidth="10" markerHeight="10" refX="7.5" refY="5" orient="auto">
+      <path d="M1,1 L8,5 L1,9" fill="none" stroke="#4E7C5B" stroke-width="1.7" stroke-linecap="round"/>
+    </marker>
+    <marker id="aRed" markerWidth="10" markerHeight="10" refX="7.5" refY="5" orient="auto">
+      <path d="M1,1 L8,5 L1,9" fill="none" stroke="#C2453C" stroke-width="1.7" stroke-linecap="round"/>
+    </marker>
+  </defs>
+  <style>
+    .ink{fill:#33302B}.red{fill:#C2453C}.grn{fill:#4E7C5B}.blu{fill:#3C6E9E}.amb{fill:#A8730F}.gry{fill:#8C867D}
+    .code{font-family:Menlo,Monaco,monospace;font-size:12px}.codeb{font-family:Menlo,Monaco,monospace;font-size:12px;font-weight:bold}
+    .xs{font-size:11.5px}.sm{font-size:13px}.t{font-size:14.5px}.tb{font-size:14.5px;font-weight:bold}
+    .big{font-size:17px;font-weight:bold}.h{font-size:20px;font-weight:bold}
+  </style>
+
+  <!-- 满幅纸底（全图唯一直角矩形） -->
+  <rect x="0" y="0" width="1480" height="1260" fill="#FDFAF4"/>
+
+  <!-- 标题区 y 0~102 -->
+  <text x="740" y="50" text-anchor="middle" font-size="26" font-weight="bold" class="ink">Dawn AI 流式对话端到端时序图</text>
+  <text x="740" y="76" text-anchor="middle" font-size="13.5" class="gry">六方参与 · 四个阶段 · 覆盖 SSE 建链、TaskPlanner、ReAct 熔断、工具切面 / RAG、动态 Re-plan 与异步记忆</text>
+  <path d="M300,92 Q740,86 1180,92" fill="none" stroke="#B5AEA3" stroke-width="2" filter="url(#rough)"/>
+
+  <!-- 阶段带（画在生命线之下，相邻留 10px 间隙防叠压） -->
+  <g fill="#FDF6E8" fill-opacity="0.55">
+    <rect x="40" y="182" width="1400" height="192" rx="8"/>
+    <rect x="40" y="384" width="1400" height="192" rx="8"/>
+    <rect x="40" y="586" width="1400" height="278" rx="8"/>
+    <rect x="40" y="874" width="1400" height="274" rx="8"/>
+  </g>
+
+  <!-- 阶段标题（左上）与阶段结论（右上） -->
+  <text x="54" y="202" class="tb amb">① SSE 建链与上下文装配</text>
+  <text x="1426" y="202" text-anchor="end" class="xs amb">结论：Servlet 线程秒退，历史与画像按预算加载</text>
+
+  <text x="54" y="404" class="tb amb">② 首轮规划与 ReAct 流式主循环</text>
+  <text x="1426" y="404" text-anchor="end" class="xs amb">结论：.contextCapture() 跨线程传播，熔断保护 LLM 出口</text>
+
+  <text x="54" y="606" class="tb amb">③ 工具切面、混合 RAG 与动态 Re-plan</text>
+  <text x="1426" y="606" text-anchor="end" class="xs amb">结论：容错重试、防注入与重规划全在 AOP 切面闭环</text>
+
+  <text x="54" y="894" class="tb amb">④ 流式收口、Trace 归档与异步记忆闭环</text>
+  <text x="1426" y="894" text-anchor="end" class="xs amb">结论：主链零阻塞落库，溢出消息异步提炼画像</text>
+
+  <!-- 生命线 x = 140 / 380 / 620 / 860 / 1100 / 1340，不套 filter -->
+  <g stroke="#B5AEA3" stroke-width="1.8" stroke-dasharray="6 5" fill="none">
+    <path d="M140,171 L140,1158"/>
+    <path d="M380,171 L380,1158"/>
+    <path d="M620,171 L620,1158"/>
+    <path d="M860,171 L860,1158"/>
+    <path d="M1100,171 L1100,1158"/>
+    <path d="M1340,171 L1340,1158"/>
+  </g>
+
+  <!-- 参与者头卡 y=115 h=56 w=184 -->
+  <g filter="url(#soft)" stroke-width="2">
+    <rect x="48"   y="115" width="184" height="56" rx="10" fill="#EFEAE0" stroke="#B5AEA3"/>
+    <rect x="288"  y="115" width="184" height="56" rx="10" fill="#FFFFFF" stroke="#B5AEA3"/>
+    <rect x="528"  y="115" width="184" height="56" rx="10" fill="#F1F6FB" stroke="#3C6E9E" stroke-width="2.2"/>
+    <rect x="768"  y="115" width="184" height="56" rx="10" fill="#FFFFFF" stroke="#B5AEA3"/>
+    <rect x="1008" y="115" width="184" height="56" rx="10" fill="#F1F6FB" stroke="#3C6E9E" stroke-width="2.2"/>
+    <rect x="1248" y="115" width="184" height="56" rx="10" fill="#EFEAE0" stroke="#B5AEA3"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="140" y="139" class="tb ink">Client 前端</text>
+    <text x="140" y="159" class="xs gry">fetch() SSE 解析</text>
+    <text x="380" y="139" class="tb ink">ChatService</text>
+    <text x="380" y="159" class="xs gry">SseEmitter · 根 Trace</text>
+    <text x="620" y="139" class="tb blu">AgentOrchestrator</text>
+    <text x="620" y="159" class="xs blu">Planner · StepCollector</text>
+    <text x="860" y="139" class="tb ink">LLM + 熔断器</text>
+    <text x="860" y="159" class="xs gry">ChatClient · Reactor</text>
+    <text x="1100" y="139" class="tb blu">ToolAspect + RAG</text>
+    <text x="1100" y="159" class="xs blu">Resilience4j · 5 类工具</text>
+    <text x="1340" y="139" class="tb ink">Redis / PGVector</text>
+    <text x="1340" y="159" class="xs gry">L1-L3 记忆 · 向量/FTS</text>
+  </g>
+
+  <!-- 激活条 w=12，画在生命线之上 -->
+  <g filter="url(#soft)" fill="#E3EFF9" stroke="#3C6E9E" stroke-width="1.6">
+    <!-- ChatService -->
+    <rect x="374" y="224" width="12" height="92" rx="3"/>
+    <rect x="374" y="1028" width="12" height="46" rx="3"/>
+    <!-- AgentOrchestrator -->
+    <rect x="614" y="302" width="12" height="256" rx="3"/>
+    <rect x="614" y="784" width="12" height="30" rx="3"/>
+    <rect x="614" y="918" width="12" height="98" rx="3"/>
+    <!-- LLM + 熔断器 -->
+    <rect x="854" y="424" width="12" height="30" rx="3"/>
+    <rect x="854" y="506" width="12" height="134" rx="3"/>
+    <rect x="854" y="828" width="12" height="100" rx="3"/>
+    <!-- ToolAspect + RAG -->
+    <rect x="1094" y="628" width="12" height="214" rx="3"/>
+    <!-- Redis / PGVector -->
+    <rect x="1334" y="340" width="12" height="24" rx="3"/>
+    <rect x="1334" y="668" width="12" height="52" rx="3"/>
+    <rect x="1334" y="958" width="12" height="172" rx="3"/>
+  </g>
+
+  <!-- ==================== 消息连线 ==================== -->
+  <g filter="url(#soft)" fill="none" stroke-width="2" stroke-linecap="round">
+    <!-- 阶段 ① -->
+    <path d="M140,228 Q257,230 374,228" stroke="#33302B" marker-end="url(#aInk)"/>
+    <path d="M374,268 Q257,270 140,268" stroke="#8C867D" stroke-dasharray="6 4" marker-end="url(#aGry)"/>
+    <path d="M386,308 Q500,310 614,308" stroke="#3C6E9E" stroke-width="2.4" marker-end="url(#aBlu)"/>
+    <path d="M626,348 Q980,350 1334,348" stroke="#33302B" marker-end="url(#aInk)"/>
+
+    <!-- 阶段 ② -->
+    <path d="M626,430 Q740,432 854,430" stroke="#33302B" marker-end="url(#aInk)"/>
+    <path d="M614,470 Q377,472 140,470" stroke="#3C6E9E" stroke-dasharray="6 4" marker-end="url(#aBlu)"/>
+    <path d="M626,512 Q740,514 854,512" stroke="#3C6E9E" stroke-width="2.4" marker-end="url(#aBlu)"/>
+    <path d="M854,552 Q497,554 140,552" stroke="#8C867D" stroke-dasharray="6 4" marker-end="url(#aGry)"/>
+
+    <!-- 阶段 ③ -->
+    <path d="M866,632 Q980,634 1094,632" stroke="#3C6E9E" stroke-width="2.4" marker-end="url(#aBlu)"/>
+    <path d="M1106,672 Q1220,674 1334,672" stroke="#33302B" marker-end="url(#aInk)"/>
+    <path d="M1334,712 Q1220,714 1106,712" stroke="#8C867D" stroke-dasharray="6 4" marker-end="url(#aGry)"/>
+    <path d="M1094,752 Q617,754 140,752" stroke="#4E7C5B" stroke-dasharray="6 4" marker-end="url(#aGrn)"/>
+    <path d="M1094,792 Q860,794 626,792" stroke="#C2453C" stroke-dasharray="6 4" stroke-width="2.2" marker-end="url(#aRed)"/>
+    <path d="M1094,834 Q980,836 866,834" stroke="#33302B" stroke-dasharray="6 4" marker-end="url(#aInk)"/>
+
+    <!-- 阶段 ④ -->
+    <path d="M854,924 Q740,926 626,924" stroke="#8C867D" stroke-dasharray="6 4" marker-end="url(#aGry)"/>
+    <path d="M626,964 Q980,966 1334,964" stroke="#33302B" marker-end="url(#aInk)"/>
+    <path d="M614,1004 Q377,1006 140,1004" stroke="#4E7C5B" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#aGrn)"/>
+    <!-- 自调用：ChatService 收口 -->
+    <path d="M386,1036 Q422,1036 422,1051 Q422,1066 388,1066" stroke="#33302B" marker-end="url(#aInk)"/>
+    <!-- 自调用：Redis/PGVector 异步记忆演化 -->
+    <path d="M1346,1084 Q1382,1084 1382,1104 Q1382,1124 1348,1124" stroke="#4E7C5B" stroke-dasharray="6 4" marker-end="url(#aGrn)"/>
+  </g>
+
+  <!-- ==================== 消息标签（线上方，起点侧对齐） ==================== -->
+  <!-- 阶段 ① -->
+  <text x="148" y="221" class="code ink">POST /api/v1/chat/stream</text>
+  <text x="366" y="261" text-anchor="end" class="sm gry">返回 SseEmitter + 推 connected</text>
+  <text x="394" y="301" class="sm blu">切 streamExecutor 建根 Trace</text>
+  <text x="634" y="341" class="sm ink">读近期历史 / 画像 / 语义记忆（带 topicId 则先预检索）</text>
+
+  <!-- 阶段 ② -->
+  <text x="634" y="423" class="sm ink">TaskPlanner.plan() 生成计划</text>
+  <text x="606" y="463" text-anchor="end" class="sm blu">SSE: plan_thinking* → plan?（存快照）</text>
+  <text x="634" y="505" class="codeb blu">stream().contextCapture()</text>
+  <text x="606" y="545" text-anchor="end" class="sm gry">经 llmChat 熔断推 SSE: thinking* / token*</text>
+
+  <!-- 阶段 ③ -->
+  <text x="874" y="625" class="sm blu">Reactor 回调 tools.apply() 进切面</text>
+  <text x="1114" y="665" class="sm ink">Dense + BM25 → RRF → Rerank</text>
+  <text x="1326" y="705" text-anchor="end" class="sm gry">Top-K → Spotlighting 防注入</text>
+  <text x="1086" y="745" text-anchor="end" class="sm grn">StepCollector.record() 实时推 SSE: step + 指标</text>
+  <text x="1086" y="785" text-anchor="end" class="sm red">[连续 EMPTY / 失败 ≥ 2] 触发 rePlan() 推 replan</text>
+  <text x="1086" y="827" text-anchor="end" class="sm ink">返回 ToolOutcome / 重规划策略</text>
+
+  <!-- 阶段 ④ -->
+  <text x="846" y="917" text-anchor="end" class="sm gry">Flux complete（聚合 answer）</text>
+  <text x="634" y="957" class="sm ink">MemoryService.addMessage() 写 L1（故障降级 Map）</text>
+  <text x="606" y="997" text-anchor="end" class="sm grn">推送 SSE: done（answer / steps / plan / 耗时）</text>
+  <text x="432" y="1047" class="sm ink">停根 Trace → Langfuse</text>
+  <text x="432" y="1067" class="xs gry">写交互日志 · 清 ThreadLocal</text>
+  <rect x="888" y="1080" width="440" height="46" rx="6" fill="#FDF6E8" fill-opacity="0.92"/>
+  <text x="1320" y="1098" text-anchor="end" class="sm grn">@Async: L1 溢出 → FactExtractor + Summarizer → PGVector/JPA</text>
+  <text x="1320" y="1118" text-anchor="end" class="xs gry">CAS 达阈值 → ReflectionWorker 写画像 · 定时衰减软删</text>
+
+  <!-- 备注卡：贴在阶段 ③ 右侧空白区 (x=1136..1320, y=756..836)，短虚线指向激活条右缘 x=1108 -->
+  <path d="M1136,796 Q1122,794 1108,796" fill="none" stroke="#8C867D" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#aGry)"/>
+  <rect x="1136" y="756" width="184" height="80" rx="8" fill="#FBF6EC" stroke="#D9C7A4" stroke-width="1.8" filter="url(#soft)"/>
+  <text x="1228" y="778" text-anchor="middle" class="xs ink">外层 Retry（仅 safeToRetry）</text>
+  <text x="1228" y="798" text-anchor="middle" class="xs ink">内层 Bulkhead 信号量隔离</text>
+  <text x="1228" y="818" text-anchor="middle" class="xs amb">Bash 默认只读 · Skill 验路径</text>
+
+  <!-- 底部结论胶囊 y=1180..1234 -->
+  <rect x="40" y="1180" width="1400" height="54" rx="27" fill="#FDF3E2" stroke="#D9A441" stroke-width="2.2" filter="url(#rough)"/>
+  <text x="740" y="1213" text-anchor="middle" class="big amb">核心结论：一次 SSE 请求跨越 4 类线程池，靠 Micrometer 快照保持全链路 Trace，靠切面与异步事件完成容错及记忆沉淀</text>
+</svg>

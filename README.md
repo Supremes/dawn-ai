@@ -26,6 +26,8 @@
 └─────────────────────────────────────────────┘
 ```
 
+![架构图](./diagram/dawn-ai-workflow-sequence.svg)
+
 ## 🚀 Quick Start
 
 ### Prerequisites
