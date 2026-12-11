@@ -5,7 +5,7 @@
 本项目的稀疏检索路径并没有使用 pgvector 自带的分词或词干化能力。
 它实际依赖的是 PostgreSQL Full Text Search，也就是 `to_tsvector(...)` 和 `websearch_to_tsquery(...)`。
 
-对应实现见 [src/main/java/com/dawn/ai/rag/retrieval/sparse/PostgresBm25Retriever.java](src/main/java/com/dawn/ai/rag/retrieval/sparse/PostgresBm25Retriever.java)。
+对应实现见 [src/main/java/com/dawn/ai/rag/retrieval/sparse/PostgresBm25Retriever.java](https://github.com/Supremes/dawn-ai/blob/master/src/main/java/com/dawn/ai/rag/retrieval/sparse/PostgresBm25Retriever.java)。
 
 这个区分很重要：
 
