@@ -3,7 +3,7 @@
 > 一套**持续多轮会话**的测试方案，覆盖 Dawn AI memory 设计的全链路：
 > 工作记忆滑窗 → pending 溢出 → 摘要(EPISODIC) + 事实抽取(SEMANTIC) → 反思(PROCEDURAL + 用户画像) → 检索注入 → importance 加权 → 淘汰治理。
 >
-> 配套自动化脚本：[`scripts/mem-test.sh`](../../scripts/mem-test.sh)
+> 配套自动化脚本：[`scripts/mem-test.sh`](https://github.com/Supremes/dawn-ai/blob/master/scripts/mem-test.sh)
 
 ---
 

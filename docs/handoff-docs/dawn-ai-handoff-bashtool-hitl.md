@@ -4,7 +4,7 @@
 > 用户偏好见 `~/.copilot/copilot-instructions.md`：第一性原理、中文回复、称呼「老大」、需求模糊先提问、改动外科手术式、默认不加单测。
 
 ## 1. 工作区 / 分支
-- 仓库：`/Users/junkangd/projects/dawn-ai`（Spring Boot + Spring AI 的 ReAct Agent）
+- 仓库：dawn-ai（Spring Boot + Spring AI 的 ReAct Agent）
 - 分支：`worktree-feat-rag-replan-token`（默认分支 master）
 - 改动**未提交**，3 个文件 dirty，用 `git diff` 查看真实内容（勿凭记忆）。
 
@@ -81,7 +81,7 @@ HITL 的本质 = 打破 turn 原子性：
 ## 6. 相关文件 / 产物引用（勿复制，按需打开）
 - 计划与决策详情：memory `/memories/session/plan.md`
 - 工具协作教训：memory `/memories/tool-use.md`
-- 真实代码改动：`cd /Users/junkangd/projects/dawn-ai && git diff`
+- 真实代码改动：在仓库根目录执行 `git diff`
 - 关键源码：
   - `src/main/java/com/dawn/ai/agent/trace/ToolExecutionAspect.java`（HITL block 点）
   - `src/main/java/com/dawn/ai/agent/orchestration/AgentOrchestrator.java`（turn / streamChat / system prompt）
