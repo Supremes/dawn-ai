@@ -9,9 +9,8 @@ export default defineConfig({
   cleanUrls: true,
   lastUpdated: true,
   srcExclude: ['**/node_modules/**'],
-  rewrites: { 'README.md': 'index.md' },
-  // These two memory docs are referenced but were never committed.
-  ignoreDeadLinks: [/^https?:\/\/localhost/, /memory-(taxonomy|lifecycle)-2026-04-27/],
+  rewrites: { 'overview.md': 'index.md' },
+  ignoreDeadLinks: [/^https?:\/\/localhost/],
   themeConfig: {
     search: { provider: 'local' },
     outline: { level: [2, 3], label: '本页目录' },
@@ -21,7 +20,7 @@ export default defineConfig({
       useTitleFromFileHeading: true,
       useFolderTitleFromIndexFile: false,
       collapsed: true,
-      excludeByGlobPattern: ['README.md', 'node_modules/**'],
+      excludeByGlobPattern: ['overview.md', 'node_modules/**'],
     }),
   },
 })

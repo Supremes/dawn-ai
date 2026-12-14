@@ -287,7 +287,7 @@ public record JudgeResult(JudgeDimension dimension, double score, String reasoni
 | 5 | 所有期望文档都被召回，top 结果无噪声 |
 | 4 | 所有期望文档都被召回，混入了一些无关文档 |
 | 3 | 大部分期望文档被召回（>=70%），有遗漏 |
-| 2 | 少量期望文档被召回（<50%），明显缺失 |
+| 2 | 少量期望文档被召回（低于 50%），明显缺失 |
 | 1 | 没有召回任何期望文档 |
 
 **通过标准：** score >= 3.0（注意：这里用 3.0 而非 JudgeResult 默认的 3.5，因为 RAG 召回用的是 AssertJ 的 `isGreaterThanOrEqualTo(3.0)`）
@@ -363,7 +363,7 @@ public record JudgeResult(JudgeDimension dimension, double score, String reasoni
 | 5 | 覆盖所有信息点，结构良好且准确 |
 | 4 | 覆盖大部分信息点（>=80%），仅缺少细节 |
 | 3 | 覆盖核心信息点（>=60%），缺少重要方面 |
-| 2 | 覆盖少量信息（<50%），显著缺失 |
+| 2 | 覆盖少量信息（低于 50%），显著缺失 |
 | 1 | 答案不相关、错误、或完全未回答 |
 
 **通过标准：** score >= 3.0

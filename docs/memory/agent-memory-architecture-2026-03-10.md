@@ -329,7 +329,7 @@ agent_vector_search_similarity    # 向量检索平均相似度
 
 ## 总结：记忆分层对照表
 
-> 注：文中早期使用的“Long-term Memory”为 legacy umbrella；canonical taxonomy 请参考顶部链接（memory-taxonomy-2026-04-27.md）。下表为更精确的映射。
+> 注：文中早期使用的“Long-term Memory”是一个统称。下表为更精确的映射。
 
 | 层次 | 类比 | 存储 | 容量 | 特点 |
 |---|---|---|---|---|
@@ -342,14 +342,10 @@ agent_vector_search_similarity    # 向量检索平均相似度
 
 ## 边界说明
 
-- 注意：文中出现的“Long-term Memory”一词为历史上的 umbrella 说法，不是当前 canonical 层名。当前应使用 taxonomy 中的 Summary Memory、Episodic Memory、Semantic/Hard Memory 三类，并据此设计存储与检索策略（参见文末的 canonical 链接）。
+- 注意：“Long-term Memory”不是当前的分层名称。设计存储与检索策略时，应按上表区分 Summary Memory、Episodic Memory 和 Semantic/Hard Memory。
 - 用户画像属于 hard memory / semantic memory，优先进入 system prompt
 - 对话摘要属于 summary memory，不等于原始会话历史
 - 企业知识库 / FAQ / 文档检索属于 RAG knowledge，不等于用户长期记忆；RAG 与 Summary/Episodic/Hard memory 可并行或互为补充
-
-前置阅读（canonical）：
-- [memory-taxonomy-2026-04-27.md](memory-taxonomy-2026-04-27.md)
-- [memory-lifecycle-2026-04-27.md](memory-lifecycle-2026-04-27.md)
 
 ---
 
