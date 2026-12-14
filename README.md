@@ -13,8 +13,8 @@ and `npm run mint:broken-links`. Add new pages to the navigation in
 To publish, create a Mintlify site, grant the Mintlify GitHub App access to
 `Supremes/dawn-ai`, and set the production branch to `master` and the
 documentation directory to `docs`. Mintlify provides the public URL in its
-dashboard. The Mintlify validation workflow does not deploy the site. The
-existing VitePress and GitHub Pages workflow remains active during the transition.
+dashboard. Pushes to `master` deploy automatically through the GitHub App. The
+Mintlify validation workflow checks pull requests but does not deploy the site.
 
 ## 🏗️ Architecture
 
