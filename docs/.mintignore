@@ -1,0 +1,10 @@
+.vitepress/
+node_modules/
+package.json
+package-lock.json
+
+# Repository-only scripts, raw transcripts, and standalone reports.
+**/*.sh
+**/*.txt
+**/*.html
+**/*.excalidraw

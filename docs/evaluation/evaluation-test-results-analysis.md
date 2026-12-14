@@ -217,7 +217,7 @@ updated: 2026-06-05 22:33
 | 6 | 向量库索引失败 | embedding 维度不匹配 | try-catch 包裹，不阻塞测试 |
 | 7 | 429 限流 | LLM 提供商速率限制 | AgentOrchestrator 加指数退避重试 |
 | 8 | PromptAssembly 期望值不匹配 | 测试数据与实际系统不一致 | 更新测试数据对齐实际系统 |
-| 9 | tool_select_004 条件依赖 | Agent 正确不调用 calculator（温度<30） | 去掉条件依赖，改为独立请求 |
+| 9 | tool_select_004 条件依赖 | Agent 正确不调用 calculator（温度低于 30） | 去掉条件依赖，改为独立请求 |
 
 ---
 

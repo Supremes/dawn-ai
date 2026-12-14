@@ -1,0 +1,110 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "name": "Dawn AI",
+  "theme": "mint",
+  "colors": {
+    "primary": "#176B57",
+    "light": "#38B99C",
+    "dark": "#125746"
+  },
+  "navigation": {
+    "languages": [
+      {
+        "language": "zh",
+        "groups": [
+          {
+            "group": "项目概览",
+            "pages": ["overview", "roadmap"]
+          },
+          {
+            "group": "Agent 与 Skills",
+            "pages": [
+              "agent-paradigms/multi-agent/multi-agent design",
+              "agent-paradigms/multi-agent/multi-agent test",
+              "Skill/2026-05-26-skill-support-design",
+              "Skill/implementation",
+              "SSE/sse-streaming-solution-2026-04-15",
+              "SSE/sse-streaming-plan-2026-04-15"
+            ]
+          },
+          {
+            "group": "记忆与知识检索",
+            "pages": [
+              "memory/记忆管理",
+              "memory/agent-memory-architecture-2026-03-10",
+              "memory/memory-test-playbook",
+              "RAG/知识库",
+              "RAG/embedding-api-test-2026-04-14",
+              "RAG/postgres-text-search-configs-2026-04-25",
+              "RAG/rag-optimization-design",
+              "RAG/rag-phase2-3-design",
+              "RAG/rag-retrieval-improvement-2026-05-21",
+              {
+                "group": "RAG 计划",
+                "pages": [
+                  "RAG/plans/2026-03-31-rag-phase1-retrieval-quality",
+                  "RAG/plans/2026-03-31-rag-phase2-agentic-rag",
+                  "RAG/plans/2026-03-31-rag-phase3-iterative-retrieval",
+                  "RAG/todo",
+                  "RAG/todo1"
+                ]
+              },
+              "second-brain/2026-05-08-second-brain-design",
+              "second-brain/plans/2026-05-08-second-brain-topic-metadata"
+            ]
+          },
+          {
+            "group": "可观测性",
+            "pages": [
+              "observability/telemetry-overview",
+              "observability/metrics-reference",
+              "observability/2026-05-11-langfuse-integration-design",
+              "observability/langfuse",
+              "observability/grafana-panels",
+              "observability/grafana/grafana-setup-guide",
+              "observability/grafana/grafana-dashboard-customization",
+              {
+                "group": "Telemetry 历史文档",
+                "pages": [
+                  "telemetry/telemetry-overview",
+                  "telemetry/metrics-reference",
+                  "telemetry/langfuse",
+                  "telemetry/grafana-panels",
+                  "telemetry/grafana/grafana-setup-guide",
+                  "telemetry/grafana/grafana-dashboard-customization"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "评估与测试",
+            "pages": [
+              "evaluation/evaluation-system-guide",
+              "evaluation/evaluation-test-results-analysis",
+              "evaluation/测试踩坑记录",
+              {
+                "group": "评估草稿",
+                "pages": [
+                  "evaluation/drafs/evaluation-framework-design",
+                  "evaluation/drafs/evaluation-test-results-analysis"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "笔记与记录",
+            "pages": [
+              "notes/spring-ai-notes-2026-03-19",
+              "notes/spring-ai-upgrade-analysis-2026-06-22",
+              "notes/a2a-protocol-deep-dive",
+              "notes/knowledge-build-up",
+              "notes/interview-ai-agent-2026-03-09",
+              "reviews/2026-06-02-memory-mem0-alignment-code-review",
+              "handoff-docs/dawn-ai-handoff-bashtool-hitl"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

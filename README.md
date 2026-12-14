@@ -2,6 +2,20 @@
 
 > Built with Java 17 + Spring Boot 3.2 + Spring AI
 
+## Documentation
+
+The [project documentation](docs/overview.md) lives in `docs/`. With Node.js 22,
+run `npm ci` and `npm run mint:dev` from that directory for a local Mintlify
+preview. Before submitting documentation changes, run `npm run mint:validate`
+and `npm run mint:broken-links`. Add new pages to the navigation in
+[`docs/docs.json`](docs/docs.json).
+
+To publish, create a Mintlify site, grant the Mintlify GitHub App access to
+`Supremes/dawn-ai`, and set the production branch to `master` and the
+documentation directory to `docs`. Mintlify provides the public URL in its
+dashboard. The Mintlify validation workflow does not deploy the site. The
+existing VitePress and GitHub Pages workflow remains active during the transition.
+
 ## 🏗️ Architecture
 
 ```

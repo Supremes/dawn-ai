@@ -245,7 +245,7 @@ app.ai.rag.sparse.text-search-config: english
 
 建议先做低成本版：
 
-- 如果 query 含中文且长度 <= 8；
+- 如果 query 含中文且长度不超过 8 个字；
 - 在 `PostgresBm25Retriever` 中增加 `content ILIKE ?` fallback；
 - 与 FTS 结果合并去重。
 
@@ -1186,4 +1186,4 @@ LLM Answer
 
 # 进度
 
-![[todo1.png]]
+进度截图 `todo1.png` 未收录在仓库中。

@@ -178,7 +178,7 @@ if (docs.isEmpty() && !appliedFilters.isEmpty()) {
 | `pg_trgm` 相似度 | 中 | 适合短词、拼写变体 |
 | `zhparser` / `pg_jieba` | 中高 | 更接近中文 BM25 |
 
-**落地点**：如果 query 含中文且长度 <= 8 个字，`PostgresBm25Retriever` 增加 `content ILIKE ?` fallback，与 FTS 结果合并去重。
+**落地点**：如果 query 含中文且长度不超过 8 个字，`PostgresBm25Retriever` 增加 `content ILIKE ?` fallback，与 FTS 结果合并去重。
 
 ---
 

@@ -1,7 +1,8 @@
 ---
+title: Dawn AI 技术概览
 updated: 2026-06-13 15:51
 ---
-# Tech
+
 ## Tech points
 
   - 3 层记忆体系：Working(Redis) → Summary(pgvector) → Long-term(向量反思) — 跨会话持久记忆
@@ -81,7 +82,7 @@ controller/RagController
 
 ### [SSE] - ThreadLocal 跨线程传播模式
 
-- 详细参考:  [ThreadLocal跨线程传播模式详解 ](#ThreadLocal跨线程传播模式详解 )
+- 详细参考：[ThreadLocal 跨线程传播模式详解](#threadlocal跨线程传播模式详解)
 > [!NOTE]
 > 
 > - Servlet/任意线程 → Reactor 调度器线程: 通过 Reactor Context + Micrometer Hook来处理
@@ -106,7 +107,7 @@ ApplicationRunner.run()
 
 ### [SSE] - Spring WebMVC(阻塞 io 模型) + SseEmitter
 
-- 详细参考：[SseEmitter与Spring WebFlux的核心区别](#SseEmitter与SpringWebFlux的核心区别)
+- 详细参考：[SseEmitter 与 Spring WebFlux 的核心区别](#sseemitter与springwebflux的核心区别)
 
 项目使用 Spring webmvc 框架，属于阻塞 io 模型，基于 servlet api。对于基于非阻塞模型的 Spring Webflux 模型，有几点不同。
 

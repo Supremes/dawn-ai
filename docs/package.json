@@ -5,9 +5,13 @@
   "scripts": {
     "docs:dev": "vitepress dev",
     "docs:build": "vitepress build",
-    "docs:preview": "vitepress preview"
+    "docs:preview": "vitepress preview",
+    "mint:dev": "mint dev",
+    "mint:validate": "mint validate",
+    "mint:broken-links": "mint broken-links"
   },
   "devDependencies": {
+    "mint": "4.3.164",
     "vitepress": "^1.6.4",
     "vitepress-sidebar": "^1.41.0"
   }

@@ -1,0 +1,33 @@
+name: Validate Mintlify Docs
+
+on:
+  pull_request:
+    paths:
+      - 'docs/**'
+      - '.github/workflows/mintlify.yml'
+  push:
+    branches: [master]
+    paths:
+      - 'docs/**'
+      - '.github/workflows/mintlify.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: docs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: docs/package-lock.json
+      - run: npm ci
+      - run: npm run mint:validate
+      - run: npm run mint:broken-links
